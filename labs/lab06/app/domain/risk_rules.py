@@ -35,7 +35,10 @@ class VelocityRule(FraudRule):
         self.points = points
 
     def evaluate(self, context):
-        return self.points if context.recent_count >= self.minimum_count else 0
+        if context.recent_count >= self.minimum_count:
+            return self.points
+
+        return 0
 
 class CategoryRiskRule(FraudRule):
     code = "CATEGORY_RISK"
@@ -48,8 +51,7 @@ class CategoryRiskRule(FraudRule):
         self.points = points
 
     def evaluate(self, context):
-        return (
-            self.points
-            if context.merchant_category in self.categories
-            else 0
-        )
+        if context.merchant_category in self.categories:
+            return self.points
+
+        return 0
